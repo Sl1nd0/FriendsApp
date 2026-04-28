@@ -3,15 +3,35 @@
 <h1>Friends</h1>
 
 <div id="friends">
-  <% @friends.each do |friend| %>
-    <% if friend.user == current_user %>
-    <%= render friend %>
-    <p>
-      
-      <%= link_to "Show this friend", friend %>
+
+ <table class="table table-bordered">
+  <thead>
+    <tr>
+      <th scope="col">First name:</th>
+      <th scope="col">Last name:</th>
+      <th scope="col">Phone:</th>
+      <th scope="col">Email:</th>
+      <th scope="col">Twitter:</th>
+      <th scope="col"></th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+    <% @friends.each do |friend| %>
+  <% if friend.user == current_user %>
+    <tr>
+      <td> <%= friend.first_name %></td>
+      <td> <%= friend.last_name %></td>
+      <td><%= friend.phone %></td>
+      <td><%= friend.email %></td>
+      <td><%= friend.twitter %></td>
+      <td> <%= link_to "Show this friend", friend %></td>
+    </tr>
+    
       <% end %>
-    </p>
-  <% end %>
-</div>
+   <% end %>
+  </tbody>
+</table>
 
 <%= link_to "New friend", new_friend_path %>
